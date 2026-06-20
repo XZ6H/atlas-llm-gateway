@@ -1,0 +1,57 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+.next
+dist
+build
+out
+
+# Test outputs
+coverage
+playwright-report
+test-results
+.vitest-cache
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode
+.idea
+*.swp
+
+# Generated
+specs/openapi.yaml
+*.generated.ts
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+.venv
+venv
+.pytest_cache
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+
+# Turbo
+.turbo
+
+# Local artifacts
+.playwright-mcp
+/*.png
+.turbo

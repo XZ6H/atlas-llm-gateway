@@ -1,0 +1,33 @@
+# Specmatic contract testing configuration
+# Docs: https://specmatic.io/documentation/
+# Run: pnpm spec:contract (with dev server running)
+
+sources:
+  - provider: git
+    repository: .
+    provides:
+      - specs/openapi.yaml
+
+# Test generation settings
+test:
+  # Specmatic will hit these endpoints and validate responses match the spec
+  host: localhost
+  port: 3000
+  timeout: 10000
+
+  # Generate tests for all operations in the spec
+  generativeTestingEnabled: true
+
+  # How many random test cases to generate per endpoint
+  maxTestRequestsPerOperation: 5
+
+  # Ignore these paths during contract testing (not yet implemented)
+  ignorePatterns:
+    - "/api/docs"
+    - "/api/openapi.json"
+
+# Stub/mock server settings (alternative to Prism)
+stub:
+  port: 9000
+  # Delay responses to simulate real latency
+  delayInMilliseconds: 0

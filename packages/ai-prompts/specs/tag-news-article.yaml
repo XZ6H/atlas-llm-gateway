@@ -1,0 +1,79 @@
+name: tag-news-article
+version: "2.0"
+description: >
+  Tags a news article to one or more AI models and assigns sentiment.
+  Only tags models that are clearly the subject of the article —
+  do not tag based on passing mentions. An article about a lab in
+  general (funding, lawsuits, leadership) is tagged to a model only
+  if a specific model is central to the story.
+
+input:
+  type: object
+  required: [title, url, content_snippet, known_models]
+  properties:
+    title:
+      type: string
+      description: Article headline
+    url:
+      type: string
+      format: uri
+    content_snippet:
+      type: string
+      maxLength: 2000
+      description: First ~500 words of article text
+    known_models:
+      type: array
+      description: List of models to match against
+      items:
+        type: object
+        required: [slug, name, lab]
+        properties:
+          slug: { type: string }
+          name: { type: string }
+          lab: { type: string }
+          apiModelId: { type: string, nullable: true }
+
+output:
+  type: object
+  required: [model_slugs, sentiment, confidence]
+  properties:
+    model_slugs:
+      type: array
+      items: { type: string }
+      description: Slugs of models this article is about (empty if none match)
+    sentiment:
+      type: string
+      enum: [positive, neutral, negative]
+      description: >
+        positive = release, benchmark win, price cut, capability gain;
+        negative = regression, safety incident, deprecation, criticism;
+        neutral = factual reporting, neither positive nor negative
+    confidence:
+      type: number
+      minimum: 0
+      maximum: 1
+      description: Confidence in the tagging decision
+
+examples:
+  - input:
+      title: "Anthropic's Claude Opus 4.8 tops SWE-bench Verified"
+      url: "https://example.com/opus-swebench"
+      content_snippet: "Anthropic announced that Claude Opus 4.8 achieved..."
+      known_models:
+        - { slug: "claude-opus-4-8", name: "Claude Opus 4.8", lab: "Anthropic", apiModelId: "claude-opus-4-8" }
+        - { slug: "gpt-5", name: "GPT-5", lab: "OpenAI", apiModelId: "gpt-5" }
+    output:
+      model_slugs: ["claude-opus-4-8"]
+      sentiment: positive
+      confidence: 0.97
+
+  - input:
+      title: "AI datacenter buildout faces new regulatory scrutiny"
+      url: "https://example.com/ai-regulation"
+      content_snippet: "The industry as a whole is under review..."
+      known_models:
+        - { slug: "claude-opus-4-8", name: "Claude Opus 4.8", lab: "Anthropic", apiModelId: "claude-opus-4-8" }
+    output:
+      model_slugs: []
+      sentiment: neutral
+      confidence: 0.85

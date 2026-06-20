@@ -1,0 +1,37 @@
+pre-commit:
+  parallel: true
+  commands:
+    typecheck:
+      root: "apps/web/"
+      run: pnpm typecheck
+      fail_text: "TypeScript errors found — fix before committing"
+    lint:
+      root: "apps/web/"
+      run: pnpm lint
+      fail_text: "Lint errors found — run pnpm lint:fix"
+    test-unit:
+      root: "apps/web/"
+      run: pnpm test:unit
+      fail_text: "Unit tests failed — fix before committing"
+    python-lint:
+      root: "apps/workers/"
+      glob: "apps/workers/**/*.py"
+      run: uv run ruff check .
+      fail_text: "Python lint errors — run 'uv run ruff check --fix .'"
+    python-types:
+      root: "apps/workers/"
+      glob: "apps/workers/**/*.py"
+      run: uv run mypy .
+      fail_text: "Python type errors — fix before committing"
+    python-test:
+      root: "apps/workers/"
+      glob: "apps/workers/**/*.py"
+      run: uv run pytest --no-cov -q
+      fail_text: "Python tests failed — fix before committing"
+
+pre-push:
+  commands:
+    spec-validate:
+      root: "apps/web/"
+      run: pnpm spec:generate && pnpm spec:validate
+      fail_text: "OpenAPI spec is out of date — run pnpm spec:generate"

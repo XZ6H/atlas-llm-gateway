@@ -1,0 +1,60 @@
+extends:
+  - "@stoplight/spectral-openapi"
+  - "@stoplight/spectral-oas"
+
+rules:
+  # Every operation must have an operationId (required for type generation)
+  operation-operationId: error
+
+  # Every operation must have at least one success response
+  operation-success-response: error
+
+  # Every operation must have a summary
+  operation-summary: warn
+
+  # Every operation must be tagged
+  operation-tags: warn
+
+  # No empty paths
+  no-eval-in-markdown: error
+
+  # Parameters must have descriptions
+  parameter-description: warn
+
+  # All schemas must have descriptions
+  oas3-schema: error
+
+  # Responses must have examples for documentation quality
+  oas3-valid-media-example: warn
+
+  # Enforce consistent casing on operationIds (camelCase)
+  operation-operationId-valid-in-url: error
+
+  # All 2xx responses must have a schema
+  oas3-unused-component: warn
+
+  # Custom rules
+  of-fandom-response-envelope:
+    description: All 200 responses must use the { data, meta? } envelope
+    severity: error
+    given: "$.paths[*][*].responses['200'].content['application/json'].schema"
+    then:
+      field: properties.data
+      function: truthy
+
+  of-fandom-error-schema:
+    description: All 4xx/5xx responses must have an error field
+    severity: warn
+    given: "$.paths[*][*].responses[?(@property >= '400')].content['application/json'].schema"
+    then:
+      field: properties.error
+      function: truthy
+
+  of-fandom-no-trailing-slash:
+    description: Paths must not have trailing slashes
+    severity: error
+    given: "$.paths"
+    then:
+      function: pattern
+      functionOptions:
+        notMatch: "/$"

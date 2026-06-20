@@ -1,0 +1,1 @@
+ALTER TABLE "creator_socials" ADD CONSTRAINT "creator_platform_uniq" UNIQUE("creator_id","platform");

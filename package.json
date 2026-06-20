@@ -1,0 +1,36 @@
+{
+  "name": "of-fandom",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev --filter=web",
+    "build": "turbo run build",
+    "test": "turbo run test --filter=web",
+    "test:run": "turbo run test:run --filter=web",
+    "test:unit": "turbo run test:unit --filter=web",
+    "test:coverage": "turbo run test:coverage --filter=web",
+    "test:e2e": "turbo run test:e2e --filter=web",
+    "test:e2e:ui": "turbo run test:e2e:ui --filter=web",
+    "test:all": "turbo run test:run test:e2e --filter=web",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "typecheck": "turbo run typecheck",
+    "db:generate": "turbo run db:generate --filter=@of-fandom/db",
+    "db:migrate": "turbo run db:migrate --filter=@of-fandom/db",
+    "db:studio": "turbo run db:studio --filter=@of-fandom/db",
+    "db:seed": "turbo run db:seed --filter=@of-fandom/db",
+    "spec:generate": "turbo run spec:generate --filter=web",
+    "spec:validate": "turbo run spec:validate --filter=web"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "@biomejs/biome": "^1.9.0",
+    "typescript": "^5.6.0",
+    "lefthook": "^1.9.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "pnpm": {
+    "overrides": {
+      "@opentelemetry/api": "1.9.1"
+    }
+  }
+}
